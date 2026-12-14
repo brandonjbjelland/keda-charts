@@ -1,0 +1,5 @@
+projectId: sample-metrics-project
+clusterProjectId: sample-cluster-project
+googleServiceAccountId: keda-metrics-reader
+operatorNamespace: autoscaling
+operatorServiceAccount: scaler-operator
