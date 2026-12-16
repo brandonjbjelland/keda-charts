@@ -49,10 +49,12 @@ must match the main chart.
 
 ```yaml
 projectId: example-metrics-project
-clusterProjectId: example-gke-project
-googleServiceAccountId: keda-metrics-reader
-operatorNamespace: keda
-operatorServiceAccount: keda-operator
+googleServiceAccount:
+  id: keda-metrics-reader
+workloadIdentity:
+  projectId: example-gke-project
+  namespace: keda
+  serviceAccountName: keda-operator
 ```
 
 Optional subscription metadata access can be added with
@@ -132,9 +134,9 @@ python3 charts/infra/gcp/tests/test_render.py
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| clusterProjectId | string | `""` | Google Cloud project ID of the GKE cluster's Workload Identity pool. |
-| googleServiceAccountId | string | `""` | Unused Google service account ID to create in projectId. |
-| operatorNamespace | string | `"keda"` | Namespace where the main KEDA chart runs its operator. |
-| operatorServiceAccount | string | `"keda-operator"` | Kubernetes service account name used by the KEDA operator. |
+| googleServiceAccount.id | string | `""` | Unused Google service account ID to create in projectId. |
 | projectId | string | `""` | Google Cloud project ID that owns the Google service account, the custom roles, and the Monitoring metrics scope. |
 | subscriptions | list | `[]` | Existing subscription names in projectId to grant optional Pub/Sub metadata reads. |
+| workloadIdentity.namespace | string | `"keda"` | Namespace where the main KEDA chart runs its operator. |
+| workloadIdentity.projectId | string | `""` | Google Cloud project ID of the GKE cluster's Workload Identity pool. |
+| workloadIdentity.serviceAccountName | string | `"keda-operator"` | Kubernetes service account name used by the KEDA operator. |

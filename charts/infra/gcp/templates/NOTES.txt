@@ -2,11 +2,11 @@ Config Connector must be running before installing this chart. Wait for all IAM
 resources for release {{ .Release.Name }} to report Ready before using them.
 
 On GKE Standard, install the main KEDA chart in namespace
-{{ .Values.operatorNamespace }} with these values:
+{{ .Values.workloadIdentity.namespace }} with these values:
 
 serviceAccount:
   operator:
-    name: {{ .Values.operatorServiceAccount }}
+    name: {{ .Values.workloadIdentity.serviceAccountName }}
 podIdentity:
   gcp:
     enabled: true

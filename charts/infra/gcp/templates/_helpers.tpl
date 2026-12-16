@@ -9,9 +9,9 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end -}}
 
 {{- define "keda-gcp-infra.accountEmail" -}}
-{{ .Values.googleServiceAccountId }}@{{ .Values.projectId }}.iam.gserviceaccount.com
+{{ .Values.googleServiceAccount.id }}@{{ .Values.projectId }}.iam.gserviceaccount.com
 {{- end -}}
 
 {{- define "keda-gcp-infra.roleId" -}}
-keda_{{ replace "-" "_" .Values.googleServiceAccountId }}
+keda_{{ replace "-" "_" .Values.googleServiceAccount.id }}
 {{- end -}}

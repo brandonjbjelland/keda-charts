@@ -49,10 +49,12 @@ must match the main chart.
 
 ```yaml
 projectId: example-metrics-project
-clusterProjectId: example-gke-project
-googleServiceAccountId: keda-metrics-reader
-operatorNamespace: keda
-operatorServiceAccount: keda-operator
+googleServiceAccount:
+  id: keda-metrics-reader
+workloadIdentity:
+  projectId: example-gke-project
+  namespace: keda
+  serviceAccountName: keda-operator
 ```
 
 Optional subscription metadata access can be added with

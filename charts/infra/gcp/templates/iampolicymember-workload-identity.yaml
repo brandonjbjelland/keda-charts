@@ -1,4 +1,4 @@
-{{- $member := printf "serviceAccount:%s.svc.id.goog[%s/%s]" .Values.clusterProjectId .Values.operatorNamespace .Values.operatorServiceAccount -}}
+{{- $member := printf "serviceAccount:%s.svc.id.goog[%s/%s]" .Values.workloadIdentity.projectId .Values.workloadIdentity.namespace .Values.workloadIdentity.serviceAccountName -}}
 apiVersion: iam.cnrm.cloud.google.com/v1beta1
 kind: IAMPolicyMember
 metadata:
